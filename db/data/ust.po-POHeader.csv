@@ -1,0 +1,5 @@
+POID,PONumber,CompanyCode,Currency_code,DocumentDate,DelivaryDate,PaymentTerms,TotalPOValue,Status,ApprovedBy,ApprovedAt,Remarks,createdAt,createdBy,modifiedAt,modifiedBy
+550e8400-e29b-41d4-a716-446655440000,PO-1001,COMP001,INR,2025-12-01,2025-12-15,30,150000.00,Submitted,manager1,2025-12-02T10:30:00Z,"Urgent order",2025-12-01T09:00:00Z,userA,2025-12-02T11:00:00Z,userB
+6fa459ea-ee8a-3ca4-894e-db77e160355e,PO-1002,COMP002,USD,2025-11-20,2025-12-05,45,25000.50,Approved,manager2,2025-11-22T14:45:00Z,"Approved for delivery",2025-11-20T08:15:00Z,userC,2025-11-22T15:00:00Z,userD
+9b2e3d16-8f0a-4a9a-9c9d-123456789abc,PO-1003,COMP003,EUR,2025-10-10,2025-10-25,60,78000.75,Rejected,manager3,2025-10-12T16:20:00Z,"Budget exceeded",2025-10-10T07:45:00Z,userE,2025-10-12T17:00:00Z,userF
+123e4567-e89b-12d3-a456-426614174000,PO-1004,COMP004,INR,2025-09-05,2025-09-20,15,5000.00,Draft,,,"Initial draft",2025-09-05T09:30:00Z,userG,2025-09-05T09:30:00Z,userG

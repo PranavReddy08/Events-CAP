@@ -1,0 +1,39 @@
+###
+GET http://localhost:4004/odata/v4/poservice/POHeader 
+
+###
+POST http://localhost:4004/odata/v4/poservice/POHeader 
+Content-Type: application/json
+
+{
+      "PONumber": "tutjtu",
+      "CompanyCode": "COMP004",
+      "DocumentDate": "2025-09-05",
+      "DelivaryDate": "2025-09-20",
+      "PaymentTerms": 15,
+      "TotalPOValue": 9000,
+      "Status": "Draft",
+      "ApprovedAt": null,
+      "Remarks": "Initial draft"
+}
+
+###
+GET http://localhost:4004/odata/v4/poservice/POItems 
+
+###
+POST http://localhost:4004/odata/v4/poservice/POItems 
+Content-Type: application/json
+
+{
+      "PO_POID": "550e8400-e29b-41d4-a716-446655440000",
+      "LineItemNo": 2,
+      "Description": "Wireless Mouse",
+      "Quantity": 20,
+      "UoM": "EA",
+      "NetPrice": 1500,
+      "DiscountPercent": 0,
+      "GSTPercent": 18,
+      "NetValue": 30000,
+      "ReceivedQuantity": 20,
+      "OpenQuantity": "0"
+}

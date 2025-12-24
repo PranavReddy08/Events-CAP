@@ -1,0 +1,214 @@
+@server=http://localhost:4004
+@username=alice
+@password=
+
+
+### POHeader
+# @name POHeader_GET
+GET {{server}}/odata/v4/poservice/POHeader
+Authorization: Basic {{username}}:{{password}}
+
+
+### POHeader Drafts GET
+# @name POHeader_Drafts_GET
+GET {{server}}/odata/v4/poservice/POHeader?$filter=(IsActiveEntity eq false)
+Authorization: Basic {{username}}:{{password}}
+
+
+### POHeader Draft POST
+# @name POHeader_Draft_POST
+POST {{server}}/odata/v4/poservice/POHeader
+
+
+
+
+{
+  "PONumber": "PO-1818",
+  "CompanyCode": "de-1818043",
+  "Currency": {
+    "code": "962"
+  },
+  "DocumentDate": "2007-06-18",
+  "DelivaryDate": "2018-09-26",
+  "PaymentTerms": 25,
+  "TotalPOValue": 1234,
+  "Status": "Closed",
+  "ApprovedAt": "2005-09-23T00:00:00.000Z",
+  "Remarks": "Remarks-1818043",
+  "to_poitems": [
+    {
+      "POItemID": "16181140-bc87-4c0c-8246-1d850f0909ec",
+      "LineItemNo": 85,
+      "Description": "Description-16181140",
+      "Quantity": 6,
+      "UoM": "M-16181140",
+      "NetPrice": 28680052.85,
+      "DiscountPercent": 6.49,
+      "GSTPercent": 539.14,
+      "NetValue": 28081977.32,
+      "ReceivedQuantity": 81,
+      "OpenQuantity": "OpenQuantity-16181140",
+      "Status": "Open"
+    },
+    {
+      "POItemID": "16181141-cfc9-47a3-95ea-8ebdc637afd3",
+      "LineItemNo": 45,
+      "Description": "Description-16181141",
+      "Quantity": 68,
+      "UoM": "M-16181141",
+      "NetPrice": 16408499.24,
+      "DiscountPercent": 221.18,
+      "GSTPercent": 755.73,
+      "NetValue": 14692851.28,
+      "ReceivedQuantity": 16,
+      "OpenQuantity": "OpenQuantity-16181141",
+      "Status": "FullyReceived"
+    }
+  ],
+  "createdAt": "2018-10-03T00:00:00.000Z",
+  "createdBy": "createdBy.12yt7@example.net",
+  "modifiedAt": "2021-11-04T00:00:00.000Z",
+  "modifiedBy": "modifiedBy.12yt7@example.net"
+}
+
+
+### Result from POST request above
+@draftID={{POHeader_Draft_POST.response.body.$.POID}}
+
+
+### POHeader Draft PATCH
+# @name POHeader_Draft_Patch
+PATCH {{server}}/odata/v4/poservice/POHeader(POID={{draftID}},IsActiveEntity=false)
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "PONumber": "PONumber-1818043",
+  "CompanyCode": "de-1818043",
+  "Currency": {
+    "code": "962"
+  },
+  "DocumentDate": "2007-06-18",
+  "DelivaryDate": "2018-09-26",
+  "PaymentTerms": 25,
+  "TotalPOValue": 10377940.18,
+  "Status": "Closed",
+  "ApprovedBy": "ApprovedBy-1818043",
+  "ApprovedAt": "2005-09-23T00:00:00.000Z",
+  "Remarks": "Remarks-1818043",
+  "to_poitems": [
+    {
+      "POItemID": "16181140-bc87-4c0c-8246-1d850f0909ec",
+      "LineItemNo": 85,
+      "Description": "Description-16181140",
+      "Quantity": 6,
+      "UoM": "M-16181140",
+      "NetPrice": 28680052.85,
+      "DiscountPercent": 6.49,
+      "GSTPercent": 539.14,
+      "NetValue": 28081977.32,
+      "ReceivedQuantity": 81,
+      "OpenQuantity": "OpenQuantity-16181140",
+      "Status": "Open"
+    },
+    {
+      "POItemID": "16181141-cfc9-47a3-95ea-8ebdc637afd3",
+      "LineItemNo": 45,
+      "Description": "Description-16181141",
+      "Quantity": 68,
+      "UoM": "M-16181141",
+      "NetPrice": 16408499.24,
+      "DiscountPercent": 221.18,
+      "GSTPercent": 755.73,
+      "NetValue": 14692851.28,
+      "ReceivedQuantity": 16,
+      "OpenQuantity": "OpenQuantity-16181141",
+      "Status": "FullyReceived"
+    }
+  ],
+  "createdAt": "2018-10-03T00:00:00.000Z",
+  "createdBy": "createdBy.12yt7@example.net",
+  "modifiedAt": "2021-11-04T00:00:00.000Z",
+  "modifiedBy": "modifiedBy.12yt7@example.net"
+}
+
+
+### POHeader Draft Prepare
+# @name POHeader_Draft_Prepare
+POST {{server}}/odata/v4/poservice/POHeader(POID={{draftID}},IsActiveEntity=false)/poservice.draftPrepare
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{}
+
+
+### POHeader Draft Activate
+# @name POHeader_Draft_Activate
+POST {{server}}/odata/v4/poservice/POHeader(POID={{draftID}},IsActiveEntity=false)/poservice.draftActivate
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{}
+
+
+### Currencies
+# @name Currencies_GET
+GET {{server}}/odata/v4/poservice/Currencies
+Authorization: Basic {{username}}:{{password}}
+
+
+### POItems
+# @name POItems_GET
+GET {{server}}/odata/v4/poservice/POItems
+Authorization: Basic {{username}}:{{password}}
+
+
+### POItems
+# @name POItems_POST
+POST {{server}}/odata/v4/poservice/POItems
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "POItemID": "16181140-bc87-4c0c-8246-1d850f0909ec",
+  "LineItemNo": 85,
+  "Description": "Description-16181140",
+  "Quantity": 6,
+  "UoM": "M-16181140",
+  "NetPrice": 28680052.85,
+  "DiscountPercent": 6.49,
+  "GSTPercent": 539.14,
+  "NetValue": 28081977.32,
+  "ReceivedQuantity": 81,
+  "OpenQuantity": "OpenQuantity-16181140",
+  "Status": "Open"
+}
+
+
+### POItems
+# @name POItems_PATCH
+PATCH {{server}}/odata/v4/poservice/POItems/16181140-bc87-4c0c-8246-1d850f0909ec
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "POItemID": "16181140-bc87-4c0c-8246-1d850f0909ec",
+  "LineItemNo": 85,
+  "Description": "Description-16181140",
+  "Quantity": 6,
+  "UoM": "M-16181140",
+  "NetPrice": 28680052.85,
+  "DiscountPercent": 6.49,
+  "GSTPercent": 539.14,
+  "NetValue": 28081977.32,
+  "ReceivedQuantity": 81,
+  "OpenQuantity": "OpenQuantity-16181140",
+  "Status": "Open"
+}
+
+
+### POItems
+# @name POItems_DELETE
+DELETE {{server}}/odata/v4/poservice/POItems/16181140-bc87-4c0c-8246-1d850f0909ec
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
